@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>QuickQR Reader</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="brand">
+                <img src="icons/icon48.png" class="logo-img" alt="QuickQR">
+                <div class="brand-text">
+                    <h1>QuickQR</h1>
+                </div>
+            </div>
+            <button id="scan-btn" class="scan-button">
+                <span class="icon">🔍</span> Scan Viewport
+            </button>
+        </header>
+
+        <nav class="tab-nav">
+            <button id="tab-current" class="active">Results</button>
+            <button id="tab-history">History</button>
+        </nav>
+
+        <main class="content">
+            <div id="view-current" class="view">
+                <div id="loading-state" class="loader-wrap hidden">
+                    <div class="loader"></div>
+                    <p>Scanning viewport...</p>
+                </div>
+                <div id="results-container">
+                    <div class="placeholder">
+                        <p>Click "Scan Viewport" to find QR codes on this page.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-history" class="view hidden">
+                <div id="history-container">
+                    <!-- History items injected here -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Detected results will appear above.</p>
+        </footer>
+    </div>
+
+    <!-- Canvas for image processing (offscreen) -->
+    <canvas id="offscreen-canvas" style="display:none;"></canvas>
+
+    <script src="libs/jsQR.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>
